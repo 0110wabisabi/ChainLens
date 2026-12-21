@@ -1,0 +1,656 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --bg: #080f1b;
+  --card: #101b2b;
+  --border: #223248;
+  --muted: #97a9bf;
+  --bright: #eaf2ff;
+  --a: #43dbc2;
+  --blue: #70a9ff;
+  --rose: #fa8297;
+  --gold: #f8be62;
+}
+body {
+  background: var(--bg);
+  color: var(--bright);
+  font:
+    14px/1.65 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+aside {
+  width: 218px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: #0b1422;
+  padding: 24px 16px;
+  overflow: auto;
+}
+.brand,
+.row,
+header,
+.title,
+.actions,
+nav a,
+#global,
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 4px 24px;
+}
+.brand svg {
+  width: 39px;
+  color: var(--a);
+}
+.brand strong {
+  font-size: 16px;
+}
+.brand small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 400;
+  display: block;
+}
+nav small,
+.kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+nav small {
+  padding: 22px 14px 9px;
+}
+nav a {
+  padding: 11px 14px;
+  color: #adc0d5;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  gap: 13px;
+}
+nav a:hover,
+nav a.current {
+  background: #133139;
+  color: var(--a);
+}
+nav svg,
+#global svg,
+.symbol svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+#db {
+  margin-top: auto;
+  padding: 24px 10px 0;
+}
+#db small {
+  display: block;
+  margin-top: 5px;
+}
+main {
+  margin-left: 218px;
+}
+header {
+  padding: 15px 3%;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+#crumb {
+  margin-right: auto;
+  font-size: 13px;
+}
+#global {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  padding: 0 12px;
+}
+#global input {
+  border: none;
+  background: transparent;
+  padding-left: 0;
+  width: 200px;
+}
+section {
+  max-width: 1680px;
+  margin: auto;
+  padding: 28px 3% 60px;
+}
+a {
+  color: var(--a);
+  text-decoration: none;
+}
+button,
+.button,
+select,
+input,
+textarea {
+  background: #152235;
+  border: 1px solid #2a3d56;
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: var(--bright);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+.button,
+select {
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover,
+select:hover {
+  border-color: var(--a);
+  color: var(--a);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--a);
+  border-color: var(--a);
+  color: #09211f;
+  font-weight: 650;
+}
+button.link {
+  border: none;
+  background: transparent;
+  color: var(--a);
+  padding: 0;
+}
+button.link:hover,
+a:hover {
+  filter: brightness(1.2);
+}
+.title {
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.kicker {
+  color: var(--a);
+  font:
+    600 11px/1.4 Consolas,
+    monospace;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 27px;
+  letter-spacing: 0.4px;
+  margin: 2px 0;
+}
+h2 {
+  font-size: 16px;
+}
+h3 {
+  font-size: 14px;
+}
+small,
+.muted,
+p {
+  color: var(--muted);
+  font-size: 12px;
+}
+p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.split {
+  grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+}
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  min-width: 0;
+  padding: 19px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.stack > * + *,
+.card > h2 + *,
+.card > .row + *,
+.bar + * {
+  margin-top: 15px;
+}
+.metric {
+  background: linear-gradient(120deg, #121f32 25%, #101c2c);
+}
+.metric .row {
+  color: #c1d0e1;
+  font-size: 13px;
+}
+.metric b {
+  display: block;
+  font:
+    650 32px/1.35 "Segoe UI",
+    sans-serif;
+  margin: 3px 0;
+}
+.symbol {
+  height: 30px;
+  width: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  display: grid;
+  place-items: center;
+}
+.tag {
+  font-size: 12px;
+  display: inline-block;
+  line-height: 1.7;
+  border-radius: 5px;
+  padding: 1px 8px;
+  color: var(--t, var(--a));
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #203046;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  background: #132135;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr:hover {
+  background: #14253a;
+}
+.mono,
+pre,
+code {
+  font-family: Consolas, monospace;
+}
+pre {
+  background: #091320;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 16px;
+  overflow: auto;
+  color: #8fe4d5;
+  font-size: 13px;
+}
+.empty {
+  padding: 36px 4px;
+  color: var(--muted);
+  text-align: center;
+}
+.chart {
+  width: 100%;
+  display: block;
+  min-height: 160px;
+}
+.chart text {
+  font:
+    12px "Segoe UI",
+    sans-serif;
+  fill: var(--muted);
+}
+.donut {
+  width: 144px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.donut div {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+.donut b {
+  font-size: 28px;
+}
+.distribution {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 18px;
+  min-height: 205px;
+}
+.legend {
+  flex: 1;
+  max-width: 210px;
+}
+.legend .row {
+  margin: 5px 0;
+  font-size: 13px;
+}
+.feed {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.feed:last-child {
+  border-bottom: 0;
+}
+.feed small {
+  text-align: right;
+}
+.pager {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+dialog {
+  background: var(--card);
+  border: 1px solid #36506a;
+  color: inherit;
+  width: min(620px, 95vw);
+  border-radius: 16px;
+  padding: 24px;
+  max-height: 88vh;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(4px);
+}
+dialog input,
+dialog textarea,
+dialog select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+dialog label {
+  display: block;
+}
+dialog .row {
+  margin-bottom: 10px;
+}
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: #193b42;
+  color: #c9fff8;
+  border: 1px solid #307667;
+  border-radius: 10px;
+  box-shadow: 0 8px 40px #0006;
+  z-index: 5;
+}
+.graph {
+  background-color: #0c1727;
+  background-image: radial-gradient(#23384b 0.9px, transparent 0.9px);
+  background-size: 18px 18px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.graph svg {
+  width: 100%;
+  height: 480px;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.graph g[data-node] {
+  cursor: pointer;
+}
+.graph text {
+  user-select: none;
+  font-size: 13px;
+  fill: #e0edff;
+}
+#detail h2 {
+  overflow-wrap: anywhere;
+}
+#detail button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.highlight {
+  color: var(--a);
+}
+@media (min-width: 1550px) {
+  .chart {
+    max-height: 260px;
+  }
+}
+@media (min-width: 860px) and (max-width: 970px) {
+  .grid:has(.metric) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid.split:has(.distribution) {
+    grid-template-columns: minmax(0, 1.62fr) minmax(246px, 1fr);
+  }
+  .distribution {
+    gap: 12px;
+    min-height: 162px;
+  }
+  .chart {
+    min-height: 134px;
+  }
+  .metric.card {
+    padding: 12px;
+  }
+  .metric .symbol {
+    width: 22px;
+    height: 22px;
+  }
+  .metric b {
+    margin: 5px 0;
+    font-size: 28px;
+  }
+  .grid:has(.metric) .metric > small {
+    font-size: 11px;
+  }
+}
+.brand > div {
+  white-space: nowrap;
+}
+.brand small {
+  letter-spacing: 0;
+}
+.metric.card > .row + b {
+  margin-top: 4px;
+}
+dialog {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1170px) {
+  aside {
+    width: 174px;
+    padding: 18px 10px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand strong {
+    font-size: 14px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+  main {
+    margin-left: 174px;
+  }
+  .card {
+    padding: 15px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  }
+  .donut {
+    width: 114px;
+  }
+}
+@media (max-width: 970px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  #crumb {
+    display: none;
+  }
+  header {
+    justify-content: space-between;
+  }
+  .distribution {
+    min-height: 165px;
+  }
+}
+@media (max-width: 730px) {
+  aside {
+    position: static;
+    width: auto;
+    padding: 12px 4%;
+    border: 0;
+  }
+  .brand {
+    margin: 0 0 8px;
+  }
+  .brand small,
+  #db,
+  nav small {
+    display: none;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    gap: 5px;
+  }
+  nav a {
+    white-space: nowrap;
+    padding: 8px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  main {
+    margin: 0;
+  }
+  section {
+    padding: 20px 4%;
+  }
+  header {
+    padding: 8px 4%;
+  }
+  #global {
+    flex: 1;
+    min-width: 0;
+  }
+  #global input {
+    width: 100%;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric b {
+    font-size: 26px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .symbol {
+    height: 22px;
+    width: 22px;
+  }
+  .chart {
+    min-height: 120px;
+  }
+  .graph svg {
+    height: 350px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .card {
+    border-radius: 10px;
+  }
+  .actions input {
+    max-width: 100%;
+  }
+}

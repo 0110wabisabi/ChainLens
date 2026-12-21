@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>链鉴 ChainLens · 供应链分析</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg
+          viewBox="0 0 42 42"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <path d="M21 3 38 12V30L21 39 4 30V12Z M4 12 21 21 38 12 M21 21V39" />
+          <circle cx="21" cy="21" r="5" fill="#091822" />
+        </svg>
+        <div>
+          链鉴 <strong>ChainLens</strong><small>软件供应链分析平台</small>
+        </div>
+      </div>
+      <nav></nav>
+      <div id="db"></div>
+    </aside>
+    <main>
+      <header>
+        <div id="crumb">高级数据库开发</div>
+        <label id="global"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          ><input
+            placeholder="搜索组件、公告或服务"
+            aria-label="全局搜索" /></label
+        ><button data-act="reload" title="刷新数据">↻ 刷新</button>
+      </header>
+      <section id="view" aria-live="polite">正在连接数据库…</section>
+    </main>
+    <input type="file" id="file" accept="application/json,.json" hidden />
+    <dialog><div id="modal"></div></dialog>
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="/ui/app.js"></script>
+  </body>
+</html>

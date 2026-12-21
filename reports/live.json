@@ -1,0 +1,203 @@
+{
+  "time": "2026-12-21T16:04:11.840604Z",
+  "schema": "cl_live_49cbdcd5f2",
+  "first": {
+    "results": [
+      {
+        "source": "npm",
+        "status": "NEW",
+        "summary": "express 5.3.0 · 28 项直接声明"
+      },
+      {
+        "source": "PyPI",
+        "status": "NEW",
+        "summary": "requests 2.34.2 · Python HTTP for Humans."
+      },
+      {
+        "source": "Maven",
+        "status": "NEW",
+        "summary": "com.google.guava:guava 33.4.8-jre"
+      },
+      {
+        "source": "GitHub",
+        "status": "NEW",
+        "summary": "pallets/flask · 73687 stars · 2026-10-30T15:05:22Z"
+      },
+      {
+        "source": "deps.dev",
+        "status": "NEW",
+        "summary": "express 5.1.0 · 71 节点 / 126 边"
+      },
+      {
+        "source": "NVD",
+        "status": "NEW",
+        "summary": "CVE-2021-44228 · Analyzed"
+      }
+    ]
+  },
+  "repeat": {
+    "results": [
+      {
+        "source": "npm",
+        "status": "UNCHANGED",
+        "summary": "express 5.3.0 · 28 项直接声明"
+      },
+      {
+        "source": "PyPI",
+        "status": "UNCHANGED",
+        "summary": "requests 2.34.2 · Python HTTP for Humans."
+      },
+      {
+        "source": "Maven",
+        "status": "FAILED",
+        "summary": "ReadTimeout"
+      },
+      {
+        "source": "GitHub",
+        "status": "UNCHANGED",
+        "summary": "pallets/flask · 73687 stars · 2026-10-30T15:05:22Z"
+      },
+      {
+        "source": "deps.dev",
+        "status": "UNCHANGED",
+        "summary": "express 5.1.0 · 71 节点 / 126 边"
+      },
+      {
+        "source": "NVD",
+        "status": "UNCHANGED",
+        "summary": "CVE-2021-44228 · Analyzed"
+      }
+    ]
+  },
+  "osv": {
+    "count": 2
+  },
+  "neo": {
+    "columns": [
+      "组件引用",
+      "BFS",
+      "Neo4j"
+    ],
+    "consistent": true,
+    "ms": 43.61,
+    "rows": [
+      [
+        "alpha",
+        1,
+        1
+      ],
+      [
+        "beta",
+        1,
+        1
+      ],
+      [
+        "gamma",
+        2,
+        2
+      ],
+      [
+        "unlinked",
+        null,
+        null
+      ]
+    ],
+    "template": "MATCH (s:CLCheck {run:$run, k:$root}), (n:CLCheck {run:$run})\nWHERE s <> n\nOPTIONAL MATCH p=shortestPath((s)-[:CL_DEPENDS*1..200]->(n))\nRETURN n.k AS k, length(p) AS hops"
+  },
+  "lab": {
+    "columns": [
+      "服务",
+      "可达组件实例"
+    ],
+    "ms": 2.4,
+    "rows": [
+      [
+        "graph-check",
+        3
+      ],
+      [
+        "示例客户端",
+        1
+      ]
+    ],
+    "template": "WITH RECURSIVE reach(sid,ref) AS (\n  SELECT n.snapshot_id,n.ref FROM cl_node n\n  JOIN cl_service s ON s.active_id=n.snapshot_id\n  WHERE n.version_id IS NULL\n  UNION DISTINCT\n  SELECT r.sid,e.dst FROM reach r JOIN cl_edge e\n  ON e.snapshot_id=r.sid AND e.src=r.ref\n)\nSELECT s.name,COUNT(*)-1 AS reachable\nFROM reach r JOIN cl_service s ON s.active_id=r.sid\nGROUP BY s.name ORDER BY s.name"
+  },
+  "sources": [
+    {
+      "checked_at": "2026-12-21T16:04:40.253440Z",
+      "digest": "02e6d45c525fec0a65d9cd14fb56ec1fb29ce8d55aa5a38e2bc19d26caa40a7e",
+      "id": 6,
+      "source": "NVD",
+      "summary": "CVE-2021-44228 · Analyzed",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-44228"
+    },
+    {
+      "checked_at": "2026-12-21T16:04:39.163723Z",
+      "digest": "aaae9808a4ccd0f73a4324d76ed0d0ac55b65a5c1009d888dce71033013635fe",
+      "id": 5,
+      "source": "deps.dev",
+      "summary": "express 5.1.0 · 71 节点 / 126 边",
+      "url": "https://api.deps.dev/v3/systems/npm/packages/express/versions/5.1.0:dependencies"
+    },
+    {
+      "checked_at": "2026-12-21T16:04:38.841106Z",
+      "digest": "4dd324e58a2caf91addb5483c9225b488622d45e73c4a961ab93d65a0aea41cc",
+      "id": 4,
+      "source": "GitHub",
+      "summary": "pallets/flask · 73687 stars · 2026-10-30T15:05:22Z",
+      "url": "https://api.github.com/repos/pallets/flask"
+    },
+    {
+      "checked_at": "2026-12-21T16:04:16.102479Z",
+      "digest": "00f4fee48a5db22c79a0cbc4f66241dc9b26372c10fbb63b8d7b340effac857b",
+      "id": 2,
+      "source": "PyPI",
+      "summary": "requests 2.34.2 · Python HTTP for Humans.",
+      "url": "https://pypi.org/pypi/requests/json"
+    },
+    {
+      "checked_at": "2026-12-21T16:04:15.824432Z",
+      "digest": "0f691449780afc15f5efd7d6cc55d6eae53733c25f4c47f1f217e9cc9e0c78c2",
+      "id": 1,
+      "source": "npm",
+      "summary": "express 5.3.0 · 28 项直接声明",
+      "url": "https://registry.npmjs.org/express/latest"
+    },
+    {
+      "checked_at": "2026-12-21T16:04:13.474340Z",
+      "digest": "97a8028d83954b1d1f059603aac49d04517e37b1c14da83346198060e0ad8dcf",
+      "id": 3,
+      "source": "Maven",
+      "summary": "com.google.guava:guava 33.4.8-jre",
+      "url": "https://search.maven.org/solrsearch/select?q=g:com.google.guava%20AND%20a:guava&rows=1&wt=json"
+    }
+  ],
+  "stats": {
+    "advisories": 2,
+    "edges": 6,
+    "impacted": 1,
+    "pending": 2,
+    "services": 2,
+    "synced": 1,
+    "versions": 5
+  },
+  "procedure": [
+    [
+      1,
+      "示例客户端",
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      2,
+      "graph-check",
+      2,
+      4,
+      5,
+      0
+    ]
+  ],
+  "trigger": 2
+}

@@ -1,0 +1,11 @@
+.local/
+.runtime/
+.venv/
+.env
+__pycache__/
+*.pyc
+.ruff_cache/
+*.db
+*.sqlite*
+.idea/
+out/
