@@ -61,5 +61,3 @@ $env:CL_TEST_MYSQL='1'
 - 启动器运行过且图服务在线时，本机可用 `& $py -c "from course import local_graph; local_graph(); from bench.live import run; run()"` 跑独立在线验收。需要外网，会重复采集六个固定公开样本并核对示例 requests 版本。结果写至 [live.json](reports/live.json)。
 - 新建隔离 MySQL 实例后可在工作台停止时运行 `& $py -m bench.public_example`。该命令只在本地 chainlens 库中发布示例客户端基线并采集公开数据。不要在已有同名自有服务时运行。
 - 性能测试要求 MySQL 已启动，自动启动临时 Waitress，仅请求回环地址。输出 [逐次样本](reports/samples.csv)、[指标和执行计划](reports/performance.json) 及中文报告，未达到预算时退出码为 1。再次运行会更新报告，请按需保留前次记录。
-
-课程项目限本机单用户运行。无多租户、账号鉴权或分布式写锁。请勿映射公网端口。提交课程作业时只打包源码、示例、文档、依赖清单及脱敏的验收结果。
